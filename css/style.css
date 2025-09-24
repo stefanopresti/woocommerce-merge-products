@@ -1,0 +1,97 @@
+/**
+ * Stili CSS per WooCommerce Merge Products
+ * Stili per il frontend del plugin
+ */
+
+/* Stili generali per prodotti variabili creati dal plugin */
+.wmp-variable-product {
+    position: relative;
+}
+
+.wmp-variable-product::before {
+    content: "🔄";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Badge per prodotti creati dal merge */
+.wmp-merged-badge {
+    display: inline-block;
+    background: #007cba;
+    color: white;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 5px;
+    vertical-align: top;
+}
+
+/* Stili per variazioni con attributo Versione */
+.wmp-version-attribute {
+    font-weight: bold;
+    color: #333;
+}
+
+.wmp-version-attribute .attribute-label {
+    margin-right: 8px;
+}
+
+.wmp-version-attribute .attribute-value {
+    background: #f0f6fc;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 90%;
+}
+
+/* Animazioni per prodotti appena creati */
+@keyframes wmpFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wmp-newly-created {
+    animation: wmpFadeIn 0.5s ease-out;
+}
+
+/* Stili responsivi */
+@media (max-width: 768px) {
+    .wmp-variable-product::before {
+        top: 5px;
+        right: 5px;
+        font-size: 12px;
+    }
+    
+    .wmp-merged-badge {
+        display: block;
+        margin: 5px 0;
+        text-align: center;
+    }
+}
+
+/* Utilità per debug (solo in modalità sviluppo) */
+.wmp-debug {
+    border: 2px dashed #ff6b6b;
+    padding: 10px;
+    margin: 10px 0;
+    background: rgba(255, 107, 107, 0.1);
+}
+
+.wmp-debug::before {
+    content: "WMP DEBUG: ";
+    font-weight: bold;
+    color: #ff6b6b;
+}
+
+/* Nasconde elementi debug in produzione */
+body:not(.wmp-debug-mode) .wmp-debug {
+    display: none !important;
+}

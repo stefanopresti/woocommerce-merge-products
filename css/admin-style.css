@@ -1,0 +1,209 @@
+/* Stili per la pagina admin del plugin WMP */
+
+.wmp-admin-wrap {
+    max-width: 1200px;
+}
+
+.wmp-admin-wrap .card {
+    max-width: 800px;
+    margin: 20px 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.wmp-description {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f0f6fc;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+}
+
+.wmp-description strong {
+    color: #d63638;
+}
+
+.wmp-form-container .form-table th {
+    width: 200px;
+    vertical-align: top;
+    padding-top: 20px;
+}
+
+.wmp-form-container .form-table td {
+    vertical-align: top;
+    padding-top: 15px;
+}
+
+.wmp-form-container .regular-text {
+    width: 100%;
+    max-width: 400px;
+}
+
+.wmp-result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 4px;
+    animation: slideDown 0.3s ease-out;
+}
+
+.wmp-result.success {
+    background: #d1eddb;
+    border: 1px solid #00a32a;
+    color: #00a32a;
+}
+
+.wmp-result.error {
+    background: #f8d7da;
+    border: 1px solid #d63638;
+    color: #d63638;
+}
+
+.wmp-result a {
+    color: inherit;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.wmp-result a:hover {
+    text-decoration: none;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wmp-cli-section,
+.wmp-info-section {
+    margin-top: 30px;
+}
+
+.wmp-cli-command {
+    display: block;
+    background: #f6f7f7;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 4px;
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 13px;
+    border: 1px solid #ddd;
+    color: #333;
+    word-break: break-all;
+}
+
+.wmp-info-section ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.wmp-info-section li {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+#wmp-spinner {
+    float: none;
+    margin-left: 10px;
+    visibility: hidden;
+}
+
+#wmp-spinner.is-active {
+    visibility: visible;
+}
+
+#wmp-submit-btn {
+    font-size: 14px;
+    padding: 8px 24px;
+    height: auto;
+    min-height: 40px;
+}
+
+#wmp-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 782px) {
+    .wmp-admin-wrap .card {
+        margin: 15px 0;
+    }
+    
+    .wmp-form-container .form-table th,
+    .wmp-form-container .form-table td {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+    }
+    
+    .wmp-form-container .form-table th {
+        border-bottom: none;
+        padding-bottom: 5px;
+    }
+    
+    .wmp-cli-command {
+        font-size: 12px;
+        padding: 10px;
+    }
+}
+
+/* Miglioramenti UX */
+.wmp-form-container input[type="text"]:focus {
+    border-color: #007cba;
+    box-shadow: 0 0 0 1px #007cba;
+}
+
+.wmp-form-container .description {
+    color: #646970;
+    font-style: italic;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Stili per gli errori di validazione */
+.wmp-form-container .error input[type="text"] {
+    border-color: #d63638;
+}
+
+.wmp-field-error {
+    color: #d63638;
+    font-size: 12px;
+    margin-top: 3px;
+    display: block;
+}
+
+/* Loading state per il form */
+.wmp-form-container.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.wmp-form-container.loading input {
+    background-color: #f6f7f7;
+}
+
+/* Highlight per i campi correlati */
+.wmp-related-field:hover {
+    background-color: #f9f9f9;
+    transition: background-color 0.2s ease;
+}
+
+/* Stili per suggerimenti automatici */
+.wmp-auto-suggestion {
+    background-color: #e7f3ff;
+    border-color: #007cba;
+    transition: all 0.3s ease;
+}
+
+/* Badge per indicare campi obbligatori */
+.wmp-required-field::after {
+    content: " *";
+    color: #d63638;
+    font-weight: bold;
+}
